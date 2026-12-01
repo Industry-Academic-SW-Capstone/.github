@@ -5,12 +5,14 @@
 </p>
 
 ## Table of Contents
-- [Demo](##-Demo)
-- [System Architechture](##-System-Architechture)
-- [Tech stack](##-Tech-stack)
-- [ERD](##-Erd)
-- [Monitoring](##-Monitoring)
+- [Demo](#demo)
+- [System Architecture](#system-architecture)
+- [ERD](#erd)
+- [Tech Stack](#tech-stack)
+- [Monitoring](#monitoring)
 <br>
+
+## Demo
 
 | **메인화면** | **자산 및 포트폴리오** | **주식 상세** |
 | --- | --- | --- |
@@ -26,8 +28,20 @@
 
 <br><br>
 
-## ️System Architecture
-<img width="795" height="734" alt="image" src="https://github.com/user-attachments/assets/b43fdb2f-c40a-4984-9bb4-d2d9559e7187" />
+## System Architecture
+
+### 지금 운영 중인 구성
+서버 한 대(AWS EC2)에 게이트웨이, 백엔드, AI 서버, PostgreSQL 을 Docker Compose 로 띄웁니다. 프론트엔드는 Vercel 에 있습니다.
+백엔드 [`toss/main`](https://github.com/Industry-Academic-SW-Capstone/Backend/tree/toss/main) 브랜치입니다.
+
+<img width="1000" alt="운영 구성" src="https://raw.githubusercontent.com/Industry-Academic-SW-Capstone/.github/main/profile/images/architecture-operation.png" />
+
+### 확장 구조 (백엔드 `develop`)
+백엔드를 시세, 거래소, 증권사, 부가 네 서비스로 나누고 Kafka 로만 주고받게 한 구조입니다.
+종목마다 작성자가 하나인 매칭 엔진, 아웃박스와 워터마크로 한 번만 반영하는 정산, 거래소 DB 샤딩을 담았습니다.
+아래 수치(거래소 서버 6대, 샤드 4개)는 부하 측정 때의 구성이고, 자세한 설계는 [백엔드 README](https://github.com/Industry-Academic-SW-Capstone/Backend) 에 있습니다.
+
+<img width="1000" alt="develop 구조" src="https://raw.githubusercontent.com/Industry-Academic-SW-Capstone/.github/main/profile/images/architecture-develop.png" />
 
 <br><br>
 
@@ -74,7 +88,14 @@
       <td><b>Database</b></td>
       <td>
         <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white">
+        <img src="https://img.shields.io/badge/pgvector-4169E1?style=for-the-badge&logo=postgresql&logoColor=white">
         <img src="https://img.shields.io/badge/redis-DC382D?style=for-the-badge&logo=redis&logoColor=white">
+      </td>
+    </tr>
+    <tr>
+      <td><b>Messaging</b></td>
+      <td>
+        <img src="https://img.shields.io/badge/Apache%20Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white">
       </td>
     </tr>
     <tr>
@@ -82,12 +103,11 @@
       <td>
         <img src="https://img.shields.io/badge/google%20gemini-8E75B2?style=for-the-badge&logo=google%20gemini&logoColor=white">
       </td>
-      </td>
     </tr>
     <tr>
       <td><b>DevOps</b></td>
       <td>
-        <img src="https://img.shields.io/badge/Google_Cloud-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white">
+        <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white">
         <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white">
         <img src="https://img.shields.io/badge/Github Actions-2496ED?style=for-the-badge&logo=githubactions&logoColor=white">
         <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white">
@@ -110,6 +130,9 @@
 
 ## Monitoring
 <h3 align="left">Prometheus & Grafana</h3>
+
+확장 구조(`develop`)와 부하 측정에서 쓰는 대시보드입니다. 지금 운영 구성은 메모리를 아끼려고 Prometheus 를 두지 않습니다.
+
 <table>
     <tr>
         <th colspan="2">Spring</th>
