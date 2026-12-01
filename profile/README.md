@@ -131,7 +131,6 @@
 ## Monitoring
 <h3 align="left">Prometheus & Grafana</h3>
 
-확장 구조(`develop`)와 부하 측정에서 쓰는 대시보드입니다. 지금 운영 구성은 메모리를 아끼려고 Prometheus 를 두지 않습니다.
 
 <table>
     <tr>
