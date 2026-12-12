@@ -39,7 +39,8 @@
 ### 확장 구조 (백엔드 `develop`)
 백엔드를 시세, 거래소, 증권사, 부가 네 서비스로 나누고 Kafka 로만 주고받게 한 구조입니다.
 종목마다 작성자가 하나인 매칭 엔진, 아웃박스와 워터마크로 한 번만 반영하는 정산, 거래소 DB 샤딩을 담았습니다.
-아래 수치(거래소 서버 6대, 샤드 4개)는 부하 측정 때의 구성이고, 자세한 설계는 [백엔드 README](https://github.com/Industry-Academic-SW-Capstone/Backend) 에 있습니다.
+실시간 시세는 시세 서버가 Redis Pub/Sub 으로 한 번 보내고, 사용자 웹소켓만 받는 소켓 서버들이 나눠 보냅니다.
+아래 수치(소켓 서버 3대, 거래소 서버 6대, 샤드 4개)는 부하 측정 때의 구성이고, 자세한 설계는 [백엔드 README](https://github.com/Industry-Academic-SW-Capstone/Backend) 에 있습니다.
 
 <img width="1000" alt="develop 구조" src="https://raw.githubusercontent.com/Industry-Academic-SW-Capstone/.github/main/profile/images/architecture-develop.png" />
 
@@ -81,6 +82,7 @@
         <img src="https://img.shields.io/badge/Spring%20Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white">
         <img src="https://img.shields.io/badge/gradle-02303A?style=for-the-badge&logo=gradle&logoColor=white">
         <img src="https://img.shields.io/badge/Hibernate-59666C?style=for-the-badge&logo=hibernate&logoColor=white">
+        <img src="https://img.shields.io/badge/WebFlux-6DB33F?style=for-the-badge&logo=spring&logoColor=white">
         <img src="https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi">
       </td>
     </tr>
